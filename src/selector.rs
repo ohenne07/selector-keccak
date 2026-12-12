@@ -58,6 +58,10 @@ mod tests {
             "0x095ea7b3"
         );
         assert_eq!(to_hex(&selector("totalSupply()").unwrap()), "0x18160ddd");
+        assert_eq!(
+            to_hex(&selector("allowance(address,address)").unwrap()),
+            "0xdd62ed3e"
+        );
     }
 
     #[test]
@@ -75,7 +79,10 @@ mod tests {
     #[test]
     fn output_line_is_normalized() {
         let bytes = selector("balanceOf( address )").unwrap();
-        assert_eq!(format_line(&bytes, "balanceOf( address )"), "0x70a08231  balanceOf(address)");
+        assert_eq!(
+            format_line(&bytes, "balanceOf( address )"),
+            "0x70a08231  balanceOf(address)"
+        );
     }
 
     #[test]
